@@ -1,0 +1,12 @@
+﻿<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>City Fighters Sprite Importer</title>
+<style>body{background:#15202e;color:#edf4ff;font:15px system-ui;margin:24px}button,input,textarea{font:inherit;margin:5px;padding:7px}fieldset{margin:12px 0}canvas{background:repeating-conic-gradient(#304050 0% 25%,#22303f 0% 50%) 0/24px 24px;max-width:100%;border:1px solid #678}textarea{width:95%;height:230px}label{display:inline-block}#message{white-space:pre-wrap;color:#ffd47c}</style>
+<h1>Sprite Importer · v1</h1><p>Lokale PNG-Dateien bleiben im Browser. Frames im Bild anklicken, Auswahl als Clip übernehmen. Zeiten in Sekunden.</p>
+<label>PNG <input id="file" type="file" accept="image/png"></label>
+<fieldset><legend>Grid oder manuelle Frames</legend><label>Spalten <input id="columns" type="number" min="1" value="8"></label><label>Zeilen <input id="rows" type="number" min="1" value="1"></label><button id="grid">Grid erzeugen</button><br>
+<label>x <input id="x" type="number" min="0" value="0"></label><label>y <input id="y" type="number" min="0" value="0"></label><label>Breite <input id="w" type="number" min="1" value="128"></label><label>Höhe <input id="h" type="number" min="1" value="128"></label><button id="add">Frame ergänzen</button></fieldset>
+<canvas id="sheet" width="720" height="240"></canvas>
+<fieldset><legend>Animation und Pivot</legend><label>Clipname <input id="clip" value="idle"></label><label>Frame-Dauer <input id="duration" type="number" min="0.001" step="0.01" value="0.1"></label><label><input id="loop" type="checkbox" checked>Loop</label><label>Pivot X <input id="px" type="number" value="64"></label><label>Pivot Y <input id="py" type="number" value="128"></label><button id="pivot">Pivot für Auswahl</button><button id="clipSave">Clip aus Auswahl speichern</button><button id="clear">Auswahl leeren</button><button id="play">Abspielen / Pause</button><label><input id="flip" type="checkbox">Spiegeln</label></fieldset>
+<canvas id="preview" width="400" height="260"></canvas><p id="selection"></p><p id="message" role="status"></p>
+<button id="read">JSON übernehmen und validieren</button><button id="export">JSON exportieren</button><label>JSON laden <input id="jsonFile" type="file" accept="application/json,.json"></label><textarea id="json" aria-label="Animationsmetadaten"></textarea>
+<script src="../../js/animation.js"></script><script src="importer.js"></script></html>

@@ -1,0 +1,9 @@
+# M1 Integration Contract v1
+Verbindliche Core-Schnittstelle; keine externe Claude-Bestaetigung behauptet.
+World.getSnapshot(): tief eingefrorener Snapshot {version:1, phase, tick, hero:{id,hp,maxHp,coins,x,y,animation}, abilities:[{id,unlocked,cooldownRemaining,cooldownTotal}], mission:{id,section}, enemies:[{id,hp,maxHp,x,y,animation}], combo:{index,hits}, camera:{x,y}, projectiles:[]}.
+Neue oeffentliche Zeitwerte in Sekunden. tick ist der ganzzahlige 60-Hz-Simulationstick. Phase running/paused/win/lose/disposed.
+World.command({type: light|heavy|dodge|special, actorId, inputTick}) liefert Boolean. Nur aktueller Held, laufende Session und nicht zukuenftige/nicht mehr als 8 Ticks alte Eingaben. World.setMovementIntent({x,jump}) normalisiert x auf [-1,1]. Bestehende Keyboard-/Touchadapter bleiben erhalten.
+World.subscribe(listener) liefert unsubscribe. Events attackStarted, hitConfirmed, damageApplied, entityDefeated, abilityUsed, missionFinished: {eventId,tick,sourceId,targetId,worldPosition,...}. eventId ist innerhalb der Session eindeutig; listener exakt einmal pro Emission, nach Sessionwechsel Dedupzustand zuruecksetzen. Keine mutable Entityreferenz im Payload.
+World.pause()/resume()/finish(result)/dispose(). GameRuntime besitzt Simulationszeit und Hitstop. Darstellung liest Snapshots und Events; keine konkurrierende Gameplayuhr.
+Welt ? Canvas: screenX=worldX+snapshot.camera.x, screenY=worldY+snapshot.camera.y. Canvas ? CSS: mit clientRect.width/720 bzw height/480 skalieren. Shake nur Darstellung, kein Einfluss auf Boxen.
+Claude besitzt index.html, CSS, js/game-ui.js und models/world-hud.js. Codex besitzt Runtime, World, game.js, Entities, Level, Importer und Tests. Vor dem Abzweigen benoetigte Script-Includes werden auf gemeinsamer Basis gesetzt. Weitere fremde Dateiaenderungen als Integrationsanforderung dokumentieren.

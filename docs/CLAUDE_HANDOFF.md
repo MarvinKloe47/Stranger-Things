@@ -15,3 +15,6 @@ Start und Worktrees: SPRINT_SETUP.md. Integration erfolgt spaeter durch bewusste
 - Metadaten v1: frameRects [{id,x,y,w,h,image?}], clips [{id,loop,frames:[{frameId,duration}]}], pivots/hurtboxes/hitboxes als Maps mit frameId-Schluesseln. duration Sekunden; Rechtecke lokale Pixel. Optionale frame.image erlaubt Einzelbildlisten. AnimationAdapter.validate/parse/serialize/grid/fromImages, play/update/frame/draw/transform; ImageCache.load liefert {image,status,error}. Status loading/ready/error/fallback.
 - Integrationsanforderung: Special in M1 sofort verfuegbar darstellen; Legacy-Kaufangebot ausblenden oder als Altmodus kennzeichnen. Pauseanzeige und P-Hinweis, H/Shift-Touchbuttons und eigene Animationsfallbacks ergaenzen. Kein direkter Gameplayzugriff erforderlich.
 - Keine Aenderung von Claudes Worktree und keine automatische Zusammenfuehrung. Vertrag hier dokumentiert, externe Abstimmung nicht behauptet.
+
+## Lokale Assetanalyse
+Siehe asset-analysis/PIPELINE_HANDOFF.md, SPRITE_INVENTORY.md und CAPTAIN_MAPPING.md. Captain-JSON ist nur gesperrte Referenz; Foot-anchor versus bisher Top-left vor Integration abstimmen. Keine Schemaaenderung, keine Marvelgrafiken integriert. 19 automatisierte Tests bestanden.

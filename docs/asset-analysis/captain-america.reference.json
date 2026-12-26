@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "image": "characters/captain-america/reference-only.png",
+  "frameRects": [
+    {
+      "id": "idle-00",
+      "x": 1,
+      "y": 17,
+      "w": 96,
+      "h": 112
+    },
+    {
+      "id": "idle-01",
+      "x": 98,
+      "y": 17,
+      "w": 96,
+      "h": 112
+    },
+    {
+      "id": "idle-02",
+      "x": 195,
+      "y": 17,
+      "w": 96,
+      "h": 112
+    },
+    {
+      "id": "idle-03",
+      "x": 292,
+      "y": 17,
+      "w": 96,
+      "h": 112
+    },
+    {
+      "id": "idle-04",
+      "x": 389,
+      "y": 17,
+      "w": 96,
+      "h": 112
+    },
+    {
+      "id": "idle-05",
+      "x": 486,
+      "y": 1,
+      "w": 96,
+      "h": 128
+    },
+    {
+      "id": "idle-06",
+      "x": 583,
+      "y": 1,
+      "w": 96,
+      "h": 128
+    },
+    {
+      "id": "idle-07",
+      "x": 680,
+      "y": 1,
+      "w": 96,
+      "h": 128
+    },
+    {
+      "id": "idle-08",
+      "x": 777,
+      "y": 1,
+      "w": 96,
+      "h": 128
+    },
+    {
+      "id": "idle-09",
+      "x": 874,
+      "y": 17,
+      "w": 96,
+      "h": 112
+    },
+    {
+      "id": "idle-10",
+      "x": 971,
+      "y": 17,
+      "w": 96,
+      "h": 112
+    },
+    {
+      "id": "idle-11",
+      "x": 1068,
+      "y": 17,
+      "w": 96,
+      "h": 112
+    }
+  ],
+  "clips": [
+    {
+      "id": "idle",
+      "loop": true,
+      "frames": [
+        {
+          "frameId": "idle-00",
+          "duration": 0.1
+        },
+        {
+          "frameId": "idle-01",
+          "duration": 0.1
+        },
+        {
+          "frameId": "idle-02",
+          "duration": 0.1
+        },
+        {
+          "frameId": "idle-03",
+          "duration": 0.1
+        },
+        {
+          "frameId": "idle-04",
+          "duration": 0.1
+        },
+        {
+          "frameId": "idle-05",
+          "duration": 0.1
+        },
+        {
+          "frameId": "idle-06",
+          "duration": 0.1
+        },
+        {
+          "frameId": "idle-07",
+          "duration": 0.1
+        },
+        {
+          "frameId": "idle-08",
+          "duration": 0.1
+        },
+        {
+          "frameId": "idle-09",
+          "duration": 0.1
+        },
+        {
+          "frameId": "idle-10",
+          "duration": 0.1
+        },
+        {
+          "frameId": "idle-11",
+          "duration": 0.1
+        }
+      ]
+    }
+  ],
+  "pivots": {
+    "idle-00": {
+      "x": 49.5,
+      "y": 111
+    },
+    "idle-01": {
+      "x": 46.5,
+      "y": 111
+    },
+    "idle-02": {
+      "x": 48.0,
+      "y": 111
+    },
+    "idle-03": {
+      "x": 49.0,
+      "y": 111
+    },
+    "idle-04": {
+      "x": 49.5,
+      "y": 111
+    },
+    "idle-05": {
+      "x": 50.0,
+      "y": 127
+    },
+    "idle-06": {
+      "x": 50.5,
+      "y": 127
+    },
+    "idle-07": {
+      "x": 50.5,
+      "y": 127
+    },
+    "idle-08": {
+      "x": 49.5,
+      "y": 127
+    },
+    "idle-09": {
+      "x": 48.5,
+      "y": 111
+    },
+    "idle-10": {
+      "x": 48.0,
+      "y": 111
+    },
+    "idle-11": {
+      "x": 47.0,
+      "y": 111
+    }
+  },
+  "hurtboxes": {},
+  "hitboxes": {},
+  "review": {
+    "runtimeIntegrationAllowed": false,
+    "reason": "Rights unverified; opaque magenta inside tiles; idle candidate only",
+    "timing": "proposed, not original game timings",
+    "pivot": "silhouette centre / lowest non-magenta pixel; manual foot review required"
+  }
+}

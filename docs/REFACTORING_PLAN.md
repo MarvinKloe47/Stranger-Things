@@ -1,3 +1,5 @@
+> Historischer M0-Stand. M1 ersetzt die Runtime-/Combat-Aussagen: siehe COMBAT_IMPLEMENTATION.md und TEST_REPORT_M1.md. Freigabe fuer M1 liegt vor; praktische Abnahme noch offen. Trollpfade und Orc.takeHit waren im M0-Bericht fehlerhaft bewertet, siehe BASELINE_TEST.md.
+
 # Schrittweiser Refactoring-Plan
 Alle Schritte ben?tigen die Freigabe nach M0. Pro Schritt eigener kleiner Commit; keine gleichzeitige Bearbeitung gemeinsamer Dateien mit Claude.
 

@@ -1,3 +1,5 @@
+> Historischer M0-Stand. M1 ersetzt die Runtime-/Combat-Aussagen: siehe COMBAT_IMPLEMENTATION.md und TEST_REPORT_M1.md. Freigabe fuer M1 liegt vor; praktische Abnahme noch offen. Trollpfade und Orc.takeHit waren im M0-Bericht fehlerhaft bewertet, siehe BASELINE_TEST.md.
+
 # Asset-Pipeline und Sprite-Importer
 ## Machbarkeit
 Browser-JavaScript passt zum Bestand: PNG via File/Blob und Image laden, Canvas drawImage f?r Framezuschnitt, Export von JSON und optional PNG-Blobs. Keine Engine oder zus?tzliche Laufzeitbibliothek n?tig. Grid und manuelle Rechtecke zun?chst offline in separatem Tool; noch nichts implementiert.

@@ -1,3 +1,5 @@
+> Historischer M0-Stand. M1 ersetzt die Runtime-/Combat-Aussagen: siehe COMBAT_IMPLEMENTATION.md und TEST_REPORT_M1.md. Freigabe fuer M1 liegt vor; praktische Abnahme noch offen. Trollpfade und Orc.takeHit waren im M0-Bericht fehlerhaft bewertet, siehe BASELINE_TEST.md.
+
 # Kampfsystem
 ## Verifizierter Bestand
 Character: 100 HP, Angriff 300 ms, Cooldown 900 ms, aktives Fenster 90?210 ms, Hitboxbreite 42. Set verhindert Mehrfachtreffer je Attacke. Regul?re Treffer verursachen 1 Punkt, Boss erh?lt 25. Troll besitzt 2 Trefferpunkte; Orc wird ohne takeHit-Funktion direkt entfernt. Spezialstrahl: 55 Bossschaden, 520 ms Lebensdauer, 360?72 Basisfl?che, 4500 ms Cooldown; regul?re Gegner werden direkt entfernt. Gegnerschaden ist 20, Spielerschutzfenster 500 ms.

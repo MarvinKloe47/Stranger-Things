@@ -18,8 +18,7 @@ class DrawableObject {
      * @param {string} path Image path.
      */
     loadImage(path) {
-        this.img = new Image();
-        this.img.src = path;
+        this.img = ImageCache.load(path).image;
     }
 
     /**
@@ -28,8 +27,7 @@ class DrawableObject {
      */
     loadImages(arr) {
         arr.forEach((path) => {
-            let img = new Image();
-            img.src = path;
+            const img = ImageCache.load(path).image;
             this.imageCache[path] = img;
         });
     }
@@ -49,7 +47,7 @@ class DrawableObject {
      * @param {CanvasRenderingContext2D} ctx Render context.
      */
     draw(ctx) {
-        if (!this.img) return;
+        if (!this.img || !this.img.complete || !this.img.naturalWidth) return;
 
         if (this.otherDirection) {
             ctx.save();

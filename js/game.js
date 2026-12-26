@@ -1,3 +1,5 @@
+const touchCommandLatch = {};
+const keyboardCommandLatch = {};
 let canvas;
 let world;
 let keyboard = new Keyboard();
@@ -215,7 +217,11 @@ function setControlState(control, isActive) {
     const key = getControlKey(control);
     if (!key) return;
     keyboard[key] = isActive;
-    if (control === "special" && isActive) world?.triggerSpecialAttack?.();
+    if (isActive && !touchCommandLatch[control]) {
+        const type={attack:"light",heavy:"heavy",dodge:"dodge",special:"special"}[control];
+        if(type) world?.command({type,actorId:"hero",inputTick:GameRuntime.tick});
+    }
+    touchCommandLatch[control]=isActive;
 }
 
 /**
@@ -224,7 +230,7 @@ function setControlState(control, isActive) {
  * @returns {string|undefined} Keyboard state key.
  */
 function getControlKey(control) {
-    const controlMap = { left: "LEFT", right: "RIGHT", jump: "SPACE", attack: "D", special: "S" };
+    const controlMap = { left: "LEFT", right: "RIGHT", jump: "SPACE", attack: "D", heavy:"H", dodge:"SHIFT", special: "S" };
     return controlMap[control];
 }
 
@@ -426,7 +432,7 @@ function handleImprintLinkClick(event) {
 
 window.addEventListener("resize", updateOrientationOverlay);
 window.addEventListener("orientationchange", updateOrientationOverlay);
-window.addEventListener("blur", releaseMobileControls);
+window.addEventListener("blur", () => { releaseMobileControls(); Object.keys(keyboard).forEach(k=>keyboard[k]=false); Object.keys(keyboardCommandLatch).forEach(k=>delete keyboardCommandLatch[k]); Object.keys(touchCommandLatch).forEach(k=>delete touchCommandLatch[k]); world?.pause(); });
 
 window.addEventListener("keydown", (event) => {
     if (isPortraitMobile()) return;
@@ -435,7 +441,9 @@ window.addEventListener("keydown", (event) => {
     if (event.code === "KeyB" && !event.repeat && isStartScreenVisible()) openShop();
     if (event.code === "F2") toggleDebugMode(event);
     if (!world) return;
-    applyKeyboardInput(event.code, true);
+    if (event.code === "KeyP" && !event.repeat) { world.phase === "paused" ? world.resume() : world.pause(); return; }
+    if (["ArrowRight","ArrowLeft","Space"].includes(event.code)) event.preventDefault();
+    if (!event.repeat) applyKeyboardInput(event.code, true);
 });
 
 window.addEventListener("keyup", (event) => {
@@ -463,7 +471,11 @@ function applyKeyboardInput(code, isActive) {
     const key = getKeyboardStateKey(code);
     if (!key) return;
     keyboard[key] = isActive;
-    if (code === "KeyS" && isActive) world?.triggerSpecialAttack?.();
+    if (isActive && !keyboardCommandLatch[code]) {
+        const type = {KeyD:"light",KeyH:"heavy",ShiftLeft:"dodge",ShiftRight:"dodge",KeyS:"special"}[code];
+        if(type) world?.command({type,actorId:"hero",inputTick:GameRuntime.tick});
+    }
+    keyboardCommandLatch[code]=isActive;
 }
 
 /**
@@ -472,6 +484,8 @@ function applyKeyboardInput(code, isActive) {
  * @returns {string|undefined} Matching keyboard-state key.
  */
 function getKeyboardStateKey(code) {
-    const keyMap = { ArrowRight: "RIGHT", ArrowLeft: "LEFT", ArrowDown: "DOWN", Space: "SPACE", KeyD: "D", KeyS: "S" };
+    const keyMap = { ArrowRight: "RIGHT", ArrowLeft: "LEFT", ArrowDown: "DOWN", Space: "SPACE", KeyD: "D", KeyH:"H", ShiftLeft:"SHIFT", ShiftRight:"SHIFT", KeyS: "S" };
     return keyMap[code];
 }
+
+installCombatCore();

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Ground enemy with single-hit health and walking animation.
  */
 class Orc extends MovableObjects {
@@ -39,15 +39,15 @@ class Orc extends MovableObjects {
     maxRemainingHealth = 1;
 
     /**
-     * @param {number} [x=500 + Math.random() * 900] Initial x position.
+     * @param {number} [x=500 + GameRuntime.random() * 900] Initial x position.
      */
-    constructor(x = 500 + Math.random() * 900) {
+    constructor(x = 500 + GameRuntime.random() * 900) {
         super();
         this.loadImage(this.IMAGES_WALKING[0]);
         this.loadImages(this.IMAGES_WALKING);
         this.setSize(110, 130);
         this.x = x;
-        this.speed = 0.4 + Math.random() * 0.5;
+        this.speed = 0.4 + GameRuntime.random() * 0.5;
         this.otherDirection = true;
         this.alignToGround();
         this.animate();
@@ -59,13 +59,13 @@ class Orc extends MovableObjects {
     animate() {
         gameSetInterval(() => {
             this.moveLeft();
-        }, 1000 / 60);
+        }, 1000 / 60, this);
         gameSetInterval(() => {
             const i = this.currentImageIndex % this.IMAGES_WALKING.length;
             const path = this.IMAGES_WALKING[i];
             this.img = this.imageCache[path];
             this.currentImageIndex++;
-        }, 120);
+        }, 120, this);
     }
 
     /**

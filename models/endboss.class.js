@@ -182,7 +182,7 @@ class Endboss extends MovableObjects {
             }
 
             this.currentImageIndex++;
-        }, this.animationInterval);
+        }, this.animationInterval, this);
     }
 
     /**
@@ -255,7 +255,7 @@ class Endboss extends MovableObjects {
         gameSetTimeout(() => {
             if (this.isState('dead')) return;
             this.setState('idle');
-        }, 1200);
+        }, 1200, this);
     }
 
     /**
@@ -338,7 +338,7 @@ class Endboss extends MovableObjects {
      * @returns {boolean} True when attack is allowed.
      */
     canAttack() {
-        return !this.isRecovering && Date.now() >= this.nextAttackAllowedAt;
+        return !this.isRecovering && GameRuntime.now() >= this.nextAttackAllowedAt;
     }
 
     /**
@@ -348,7 +348,7 @@ class Endboss extends MovableObjects {
         if (this.isState('attack') || this.isState('dead') || this.isState('awakening') || this.isRecovering) return;
 
         this.setState('attack');
-        this.lastAttackTime = Date.now();
+        this.lastAttackTime = GameRuntime.now();
         this.attackStartedAt = this.lastAttackTime;
         this.nextAttackAllowedAt = Number.MAX_SAFE_INTEGER;
         this.hasAppliedAttackDamage = false;
@@ -361,7 +361,7 @@ class Endboss extends MovableObjects {
             }
 
             this.isRecovering = true;
-            this.nextAttackAllowedAt = Date.now() + this.attackCooldown;
+            this.nextAttackAllowedAt = GameRuntime.now() + this.attackCooldown;
 
             gameSetTimeout(() => {
                 if (this.isState('dead')) return;
@@ -370,8 +370,8 @@ class Endboss extends MovableObjects {
                 if (!this.isState('hurt') && !this.isState('attack')) {
                     this.setState('idle');
                 }
-            }, this.recoveryDuration);
-        }, this.attackDuration);
+            }, this.recoveryDuration, this);
+        }, this.attackDuration, this);
     }
 
     /**
@@ -390,7 +390,7 @@ class Endboss extends MovableObjects {
      */
     isInAttackHitWindow() {
         if (!this.isState('attack')) return false;
-        const elapsed = Date.now() - this.attackStartedAt;
+        const elapsed = GameRuntime.now() - this.attackStartedAt;
         return elapsed >= this.attackHitStart && elapsed <= this.attackHitEnd;
     }
 
@@ -456,6 +456,6 @@ class Endboss extends MovableObjects {
             if (this.isState('dead')) return;
             this.isRecovering = false;
             this.setState('idle');
-        }, this.hurtDuration);
+        }, this.hurtDuration, this);
     }
 }

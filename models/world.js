@@ -11,6 +11,10 @@ class World {
      * @param {{audioManager?: AudioManager|null, onShopUiChange?: Function|null, onGameEnd?: Function|null}} [options={}] Optional world integrations.
      */
     constructor(canvas, keyboard, options = {}) {
+        GameRuntime.clearAll();
+        this.seed = options.seed ?? 47;
+        GameRuntime.random = Combat.seeded(this.seed);
+        this.phase = "running";
         this.ctx = canvas.getContext("2d");
         this.keyboard = keyboard;
         this.initializeWorldState(options);
@@ -45,9 +49,7 @@ class World {
      * @returns {HTMLImageElement} Prepared image element.
      */
     createSpecialEffectImage() {
-        const image = new Image();
-        image.src = "assets/img/9_shop/freigeschaltet/3.png";
-        return image;
+        return ImageCache.load("assets/img/9_shop/freigeschaltet/3.png").image;
     }
 
     /**
@@ -142,14 +144,18 @@ class World {
             this.checkCoinCollisions();
             this.cleanupDefeatedEnemies();
             this.checkGameResult();
-        }, 1000 / 60);
+        }, 1000 / 60, this);
     }
 
     /**
      * Removes regular enemies whose death animation has finished.
      */
     cleanupDefeatedEnemies() {
-        this.enemies = this.enemies.filter((enemy) => this.keepEnemyAfterCleanup(enemy));
+        this.enemies = this.enemies.filter((enemy) => {
+            const keep = this.keepEnemyAfterCleanup(enemy);
+            if (!keep) { enemy.isDisposed = true; GameRuntime.cancelOwner(enemy); }
+            return keep;
+        });
         this.endboss = this.enemies.find((enemy) => enemy instanceof Endboss) ?? this.endboss;
     }
 
@@ -327,8 +333,12 @@ class World {
      * Marks the world as disposed and stops future gameplay progression.
      */
     dispose() {
+        if (this.isDisposed) return;
         this.gameFinished = true;
         this.isDisposed = true;
+        this.phase = "disposed";
+        this.listeners?.clear();
+        GameRuntime.dispose();
     }
 
     /**
@@ -336,7 +346,7 @@ class World {
      */
     checkCollisions() {
         this.enemies.forEach((enemy) => {
-            if (!this.enemyHitsCharacter(enemy) || !this.canTakeDamage()) return;
+            if (enemy.isDead || !this.canTakeDamage() || !this.enemyHitsCharacter(enemy)) return;
             this.applyCharacterDamage(20);
         });
     }
@@ -401,7 +411,7 @@ class World {
      * @param {number} damage Incoming damage amount.
      */
     applyCharacterDamage(damage) {
-        this.character.lastHit = Date.now();
+        this.character.lastHit = GameRuntime.now();
         this.character.isHurt = true;
         this.audioManager?.playHurtSound();
         this.character.energy -= damage;
@@ -423,7 +433,7 @@ class World {
      * @returns {boolean} True if the hurt cooldown has passed.
      */
     canTakeDamage() {
-        return !this.character.isDead && Date.now() - this.character.lastHit >= 500;
+        return !this.character.isDead && GameRuntime.now() - this.character.lastHit >= 500;
     }
 
     /**
@@ -432,6 +442,8 @@ class World {
     checkCoinCollisions() {
         this.coins = this.coins.filter((coin) => {
             if (!this.isColliding(this.character, coin)) return true;
+            coin.isDisposed = true;
+            GameRuntime.cancelOwner(coin);
             this.character.coins += 1;
             this.coinCounter.setValue(this.character.coins);
             this.saveStoredCoins();
@@ -534,7 +546,7 @@ class World {
         const direction = this.character.otherDirection ? -1 : 1;
         const x = direction < 0 ? this.character.x + 18 : this.character.x + this.character.width - 18;
         return {
-            x, direction, damage: 55, hitIds: new Set(), createdAt: Date.now(), durationMs: 520,
+            x, direction, damage: 55, hitIds: new Set(), createdAt: GameRuntime.now(), durationMs: 520,
             y: this.character.y + 76, width: 360, height: 72, baseWidth: 360, baseHeight: 72,
             offset: { top: 8, right: 14, bottom: 8, left: 14 },
         };
@@ -546,7 +558,7 @@ class World {
     updateSpecialEffects() {
         if (this.activeSpecialEffects.length === 0) return;
 
-        const now = Date.now();
+        const now = GameRuntime.now();
         this.activeSpecialEffects = this.activeSpecialEffects
             .filter((effect) => this.updateSpecialEffect(effect, now));
     }
@@ -639,7 +651,7 @@ class World {
      * @returns {{alpha:number,drawY:number,drawWidth:number,drawHeight:number}} Beam draw metrics.
      */
     getSpecialDrawMetrics(effect) {
-        const elapsed = Date.now() - effect.createdAt;
+        const elapsed = GameRuntime.now() - effect.createdAt;
         const progress = Math.min(1, elapsed / effect.durationMs);
         const growth = progress < 0.2 ? 0.18 + (progress / 0.2) * 0.82 : 1 + ((progress - 0.2) / 0.8) * 0.35;
         const alpha = progress < 0.75 ? 0.98 : 0.98 - ((progress - 0.75) / 0.25) * 0.45;
@@ -653,7 +665,7 @@ class World {
      * Clears the temporary hurt state after the hurt animation time.
      */
     updateCharacterStates() {
-        if (!this.character.isDead && Date.now() - this.character.lastHit >= 500) {
+        if (!this.character.isDead && GameRuntime.now() - this.character.lastHit >= 500) {
             this.character.isHurt = false;
         }
     }
@@ -717,14 +729,12 @@ class World {
      */
     checkGameResult() {
         if (this.character.isDead) {
-            this.gameFinished = true;
-            this.onGameEnd?.("lose");
+            this.finish("lose");
             return;
         }
 
         if (this.endboss?.isDead && this.endboss.deadAnimationFinished) {
-            this.gameFinished = true;
-            this.onGameEnd?.("win");
+            this.finish("win");
         }
     }
 
@@ -733,7 +743,7 @@ class World {
      * @param {number} durationMs The shake duration.
      */
     startScreenShake(durationMs) {
-        this.screenShakeUntil = Date.now() + durationMs;
+        this.screenShakeUntil = performance.now() + durationMs;
     }
 
     /**
@@ -741,9 +751,9 @@ class World {
      */
     applyScreenShake() {
         this.isShakingFrame = false;
-        if (Date.now() >= this.screenShakeUntil) return;
-        const shakeX = (Math.random() - 0.5) * 12;
-        const shakeY = (Math.random() - 0.5) * 10;
+        if (this.shakeEnabled === false || performance.now() >= this.screenShakeUntil) return;
+        const shakeX = Math.sin(performance.now() * .13) * 6;
+        const shakeY = Math.cos(performance.now() * .17) * 5;
         this.ctx.save();
         this.ctx.translate(shakeX, shakeY);
         this.isShakingFrame = true;

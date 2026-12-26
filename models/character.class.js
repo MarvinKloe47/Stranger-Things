@@ -137,7 +137,7 @@ class Character extends MovableObjects {
             }
 
             this.world.camera_x = -this.x;
-        }, 1000 / 30);
+        }, 1000 / 30, this);
 
        
         gameSetInterval(() => {
@@ -171,7 +171,7 @@ class Character extends MovableObjects {
                     this.currentFrame = 0;
                 }
             }
-        }, this.frameInterval);
+        }, this.frameInterval, this);
     }
 
     /**
@@ -299,7 +299,7 @@ class Character extends MovableObjects {
     startAttack() {
         if (!this.canStartAttack()) return false;
 
-        const now = Date.now();
+        const now = GameRuntime.now();
         this.isAttacking = true;
         this.lastAttackTime = now;
         this.attackStartTime = now;
@@ -330,7 +330,7 @@ class Character extends MovableObjects {
             return;
         }
 
-        const elapsed = Date.now() - this.attackStartTime;
+        const elapsed = GameRuntime.now() - this.attackStartTime;
         if (elapsed >= this.attackDuration) {
             this.resetAttackState();
         }
@@ -342,7 +342,7 @@ class Character extends MovableObjects {
      */
     isInAttackHitWindow() {
         if (!this.isAttacking) return false;
-        const elapsed = Date.now() - this.attackStartTime;
+        const elapsed = GameRuntime.now() - this.attackStartTime;
         return elapsed >= this.attackHitWindowStart && elapsed <= this.attackHitWindowEnd;
     }
 
@@ -389,7 +389,7 @@ class Character extends MovableObjects {
      * @returns {boolean} True if a new attack can be triggered.
      */
     canAttack() {
-        return Date.now() - this.lastAttackTime >= this.attackCooldown;
+        return GameRuntime.now() - this.lastAttackTime >= this.attackCooldown;
     }
 
     /**
@@ -397,7 +397,7 @@ class Character extends MovableObjects {
      * @returns {number} Value between 0 and 1.
      */
     getAttackCooldownProgress() {
-        const elapsed = Date.now() - this.lastAttackTime;
+        const elapsed = GameRuntime.now() - this.lastAttackTime;
         return Math.max(0, Math.min(1, elapsed / this.attackCooldown));
     }
 
@@ -406,7 +406,7 @@ class Character extends MovableObjects {
      * @returns {boolean} True if unlocked and cooldown is ready.
      */
     canUseSpecial() {
-        return this.specialUnlocked && !this.isDead && Date.now() - this.lastSpecialTime >= this.specialCooldown;
+        return this.specialUnlocked && !this.isDead && GameRuntime.now() - this.lastSpecialTime >= this.specialCooldown;
     }
 
     /**
@@ -416,7 +416,7 @@ class Character extends MovableObjects {
     activateSpecial() {
         if (!this.canUseSpecial()) return false;
 
-        this.lastSpecialTime = Date.now();
+        this.lastSpecialTime = GameRuntime.now();
         return true;
     }
 
@@ -427,7 +427,7 @@ class Character extends MovableObjects {
     getSpecialCooldownProgress() {
         if (!this.specialUnlocked) return 0;
 
-        const elapsed = Date.now() - this.lastSpecialTime;
+        const elapsed = GameRuntime.now() - this.lastSpecialTime;
         return Math.max(0, Math.min(1, elapsed / this.specialCooldown));
     }
 

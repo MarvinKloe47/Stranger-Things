@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Ground enemy that walks from right to left and requires multiple hits.
  */
 class Troll extends MovableObjects 
@@ -67,7 +67,7 @@ class Troll extends MovableObjects
         this.loadImages([...this.IMAGES_WALKING, ...this.IMAGES_ATTACK, ...this.IMAGES_DEAD]);
         this.setSize(170, 200);
         this.x = x;
-        this.speed = 0.18 + Math.random() * 0.35;
+        this.speed = 0.18 + GameRuntime.random() * 0.35;
         this.otherDirection = true;
         this.alignToGround();
         this.animate();
@@ -80,11 +80,11 @@ class Troll extends MovableObjects
     animate() {
         gameSetInterval(() => {
             this.updateMovement();
-        }, 1000 / 60);
+        }, 1000 / 60, this);
 
         gameSetInterval(() => {
             this.updateAnimationFrame();
-        }, this.animationInterval);
+        }, this.animationInterval, this);
     }
 
     /**
@@ -134,7 +134,7 @@ class Troll extends MovableObjects
      * @returns {boolean} True when attack may start.
      */
     canAttack() {
-        return Date.now() - this.lastAttackTime >= this.attackCooldown;
+        return GameRuntime.now() - this.lastAttackTime >= this.attackCooldown;
     }
 
     /**
@@ -151,13 +151,13 @@ class Troll extends MovableObjects
      * Starts one attack sequence and returns to walking afterward.
      */
     startAttack() {
-        this.lastAttackTime = Date.now();
+        this.lastAttackTime = GameRuntime.now();
         this.attackStartTime = this.lastAttackTime;
         this.isAttacking = true;
         this.hasAppliedAttackDamage = false;
         this.state = "attack";
         this.currentImageIndex = 0;
-        gameSetTimeout(() => this.finishAttack(), this.attackDuration);
+        gameSetTimeout(() => this.finishAttack(), this.attackDuration, this);
     }
 
     /**
@@ -206,7 +206,7 @@ class Troll extends MovableObjects
      */
     isInAttackHitWindow() {
         if (!this.isAttacking || this.attackStartTime === 0) return false;
-        const elapsed = Date.now() - this.attackStartTime;
+        const elapsed = GameRuntime.now() - this.attackStartTime;
         return elapsed >= this.attackHitWindowStart && elapsed <= this.attackHitWindowEnd;
     }
 

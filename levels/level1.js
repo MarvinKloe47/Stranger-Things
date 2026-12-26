@@ -1,4 +1,4 @@
-﻿const LEVEL_END_X = 3200;
+const LEVEL_END_X = 3200;
 const PLAYER_SAFE_ZONE_X = 520;
 const LEVEL_VIEWPORT_WIDTH = 720;
 const LEVEL_VIEWPORT_HEIGHT = 480;
@@ -10,7 +10,7 @@ const LEVEL_VIEWPORT_HEIGHT = 480;
  * @returns {number} A random integer between min and max.
  */
 function randomInt(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
+    return Math.floor(GameRuntime.random() * (max - min + 1)) + min;
 }
 
 /**
@@ -56,6 +56,7 @@ function createRandomEnemies() {
 
     const orcs = [...midOrcPositions, ...endOrcPositions].map((x) => new Orc(x));
     const trolls = [...midTrollPositions, ...endTrollPositions].map((x) => new Troll(x));
+    if (orcs.length) orcs[orcs.length - 1].role = "gunner";
     const endboss = new Endboss(LEVEL_END_X - 120);
 
     return [...orcs, ...trolls, endboss].sort((a, b) => a.x - b.x);

@@ -26,7 +26,7 @@ class MovableObjects extends DrawableObject
                 this.alignToGround();
                 this.speedY = 0;
             }
-        }, 1000 / 60);
+        }, 1000 / 60, this);
     }
 
     /**

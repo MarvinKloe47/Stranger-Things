@@ -38,6 +38,6 @@ class Coin extends DrawableObject {
             const path = this.IMAGES[imageIndex];
             this.img = this.imageCache[path];
             this.currentImageIndex++;
-        }, 250);
+        }, 250, this);
     }
 }

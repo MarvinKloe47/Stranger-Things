@@ -27,7 +27,7 @@ class Cloud extends MovableObjects
     animate() {
         gameSetInterval(() => {
             this.moveLeft();
-        }, 1000 / 60);
+        }, 1000 / 60, this);
     }
 
     

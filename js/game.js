@@ -308,8 +308,10 @@ function updateJumpState(knobY) {
  * Releases all active mobile controls.
  */
 function releaseMobileControls() {
-    ["attack", "special"].forEach((control) => setControlState(control, false));
+    ["attack", "heavy", "dodge", "special"].forEach((control) => setControlState(control, false));
     resetJoystick();
+    Object.keys(keyboardCommandLatch).forEach(k=>delete keyboardCommandLatch[k]);
+    Object.keys(touchCommandLatch).forEach(k=>delete touchCommandLatch[k]);
 }
 
 /**
@@ -371,6 +373,8 @@ function handleJoystickPointerRelease(event) {
     event.preventDefault();
     activeJoystickPointerId = null;
     resetJoystick();
+    Object.keys(keyboardCommandLatch).forEach(k=>delete keyboardCommandLatch[k]);
+    Object.keys(touchCommandLatch).forEach(k=>delete touchCommandLatch[k]);
 }
 
 /**

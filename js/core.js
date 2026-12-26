@@ -199,7 +199,7 @@ function installCombatCore() {
         const t=now(),w=this.world,c=w.character;
         this.role ||= this instanceof Troll?"brute":"soldier";
         if(this.stunUntil>t){w.slots.release(this.id);this.isAttacking=false;return;}
-        const distance=(c.x+c.width/2)-(this.x+this.width/2);this.otherDirection=distance<0;
+        const distance=(c.x+c.width/2)-(this.x+this.width/2);if(!this.isAttacking)this.otherDirection=distance<0;
         if(this.isAttacking){
             if(t-this.intentStart>=this.intentDuration){
                 if(this.role==="gunner")w.projectiles.push({id:`shot-${this.id}-${GameRuntime.tick}`,type:"bullet",x:this.x+this.width/2,y:this.y+this.height*.55,width:14,height:14,vx:(this.otherDirection?-1:1)*240,age:0,life:3});

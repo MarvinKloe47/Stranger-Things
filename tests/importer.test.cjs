@@ -1,0 +1,7 @@
+﻿const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+test('importer grid selection pivot clip playback and export validation',()=>{
+ const nodes=new Map();const get=id=>{if(!nodes.has(id))nodes.set(id,{value:'',checked:true,files:[],getContext:()=>new Proxy({},{get:()=>()=>{}}),getBoundingClientRect:()=>({left:0,top:0,width:128,height:64}),click(){this.onclick?.()}});return nodes.get(id)};
+ const c=vm.createContext({console,document:{getElementById:get,createElement:()=>({click(){}})},Image:class{},URL:{createObjectURL:()=> 'blob:test',revokeObjectURL(){}},Blob,structuredClone,requestAnimationFrame:()=>1});
+ vm.runInContext(fs.readFileSync('js/animation.js','utf8'),c);vm.runInContext(fs.readFileSync('tools/sprite-importer/importer.js','utf8'),c);
+ const run=s=>vm.runInContext(s,c);run('image={width:128,height:64};url="blob:test";data={image:"test.png"}');get('columns').value=2;get('rows').value=1;get('duration').value=.1;get('clip').value='walk';get('grid').onclick();assert.equal(run('data.frameRects.length'),2);get('px').value=32;get('py').value=64;get('pivot').onclick();assert.equal(run('data.pivots.f0.y'),64);get('clipSave').onclick();get('play').onclick();assert.equal(run('playing'),true);get('play').onclick();assert.equal(run('playing'),false);get('export').onclick();assert.match(get('message').textContent,/exportiert/);get('json').value='{}';get('read').onclick();assert.match(get('message').textContent,/Invalid/);
+});
